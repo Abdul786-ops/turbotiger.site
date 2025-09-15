@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turbo Tiger - Cosmic Entertainment Experiences</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cosmic-purple: #4A1F7A;
+            --neon-blue: #00C2FF;
+            --stellar-yellow: #FFD700;
+            --space-black: #0A0E17;
+            --nebula-pink: #FF2A6D;
+            --galaxy-gray: #1E2430;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--space-black);
+            color: white;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(74, 31, 122, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(0, 194, 255, 0.15) 0%, transparent 25%);
+        }
+        
+        .disclaimer {
+            background: linear-gradient(90deg, var(--cosmic-purple), var(--nebula-pink));
+            color: white;
+            padding: 8px 0;
+            text-align: center;
+            font-size: 14px;
+            border-bottom: 2px solid var(--neon-blue);
+        }
+        
+        .navbar {
+            background-color: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: var(--neon-blue);
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--stellar-yellow) !important;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--nebula-pink), var(--cosmic-purple));
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 42, 109, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 42, 109, 0.6);
+            color: white;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--space-black) 0%, var(--cosmic-purple) 100%);
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 194, 255, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 60%, rgba(255, 42, 109, 0.1) 0%, transparent 25%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--stellar-yellow);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .activity-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--nebula-pink), var(--cosmic-purple));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 42, 109, 0.4);
+        }
+        
+        .activity-icon i {
+            font-size: 36px;
+            color: white;
+        }
+        
+        .activity-card:hover .activity-icon {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 42, 109, 0.6);
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--neon-blue);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--nebula-pink), var(--neon-blue));
+            border-radius: 2px;
+        }
+        
+        .about-section, .features-section, .activities-section, .faq-section {
+            padding: 100px 0;
+        }
+        
+        .about-section {
+            background-color: rgba(74, 31, 122, 0.1);
+        }
+        
+        .features-section {
+            background: linear-gradient(to bottom, var(--space-black), var(--cosmic-purple));
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 42, 109, 0.3);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 42, 109, 0.3);
+            border-color: rgba(255, 42, 109, 0.6);
+        }
+        
+        .activities-section {
+            background-color: rgba(0, 194, 255, 0.2);
+        }
+        
+        .faq-section {
+            background-color: rgba(74, 31, 122, 0.2);
+        }
+        
+        .accordion-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 42, 109, 0.3);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            padding: 20px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: rgba(255, 42, 109, 0.3);
+            color: var(--stellar-yellow);
+        }
+        
+        .accordion-body {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--cosmic-purple) 0%, var(--space-black) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .responsible-entertainment {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        .responsible-entertainment h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--neon-blue);
+        }
+        
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .responsible-logos .logo-item {
+            width: 100px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--neon-blue);
+        }
+        
+        .responsible-logos .logo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 194, 255, 0.4);
+        }
+        
+        footer {
+            background: #070A12;
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--neon-blue);
+        }
+        
+        .footer-links h6 {
+            color: var(--neon-blue);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--stellar-yellow);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 194, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+        
+        /* Cosmic pattern elements */
+        .cosmic-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .star-1 {
+            top: 20%;
+            right: 15%;
+            animation: twinkle 3s infinite;
+        }
+        
+        .star-2 {
+            bottom: 30%;
+            left: 10%;
+            animation: twinkle 4s infinite 1s;
+        }
+        
+        .star-3 {
+            top: 40%;
+            left: 25%;
+            animation: twinkle 5s infinite 2s;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+        
+        /* Wave divider */
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+        
+        .wave-divider .shape-fill {
+            fill: var(--space-black);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .responsible-logos {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cosmic-star {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Age Disclaimer -->
+    <div class="disclaimer">
+        <div class="container">
+            <p>18+ ONLY. Turbo Tiger provides entertainment experiences only — no real-money gambling or real-world prizes are offered.</p>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%234A1F7A' stroke='%2300C2FF' stroke-width='2'/><path d='M40,30 C50,20 60,20 70,30 C80,40 80,50 70,60 C60,70 50,70 40,60 C30,50 30,40 40,30 Z' fill='%23FFD700'/><path d='M45,40 C50,35 55,35 60,40' stroke='%234A1F7A' stroke-width='3' fill='none'/><circle cx='45' cy='35' r='5' fill='%234A1F7A'/><circle cx='60' cy='35' r='5' fill='%234A1F7A'/><path d='M35,25 L30,15 M65,25 L70,15' stroke='%2300C2FF' stroke-width='3'/></svg>" alt="Turbo Tiger Logo">
+                TurboTiger.site
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="play.html">Entertainment</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.html">Privacy</a>
+                    </li>
+                </ul>
+                <a href="play.html" class="btn btn-primary ms-lg-3">Launch Experience</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="cosmic-star star-1"></div>
+        <div class="cosmic-star star-2"></div>
+        <div class="cosmic-star star-3"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">Cosmic Entertainment Adventures</h1>
+                    <p class="hero-subtitle">Turbo Tiger offers thrilling digital experiences that combine strategy, discovery, and interstellar fun. Explore our collection of cosmic-themed entertainment designed for pure enjoyment.</p>
+                    <a href="play.html" class="btn btn-primary">Launch Now</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="activity-icon floating" style="width: 300px; height: 300px; margin: 0 auto; border-radius: 50%;">
+                        <i class="fas fa-rocket" style="font-size: 120px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Features Section (Moved up as per requirements) -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Cosmic Features</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-stars"></i>
+                        </div>
+                        <h4 class="text-center">Stellar Adventures</h4>
+                        <p class="text-center">Explore our collection of uniquely strategic entertainment with cosmic themes and interstellar challenges.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h4 class="text-center">Achievement System</h4>
+                        <p class="text-center">Track your progress, unlock cosmic milestones, and celebrate your accomplishments across the galaxy.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="text-center">Community Features</h4>
+                        <p class="text-center">Connect with fellow space enthusiasts, share experiences, and enjoy interactive cosmic challenges.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h4 class="text-center">Dynamic Design</h4>
+                        <p class="text-center">Enjoy our engaging, dynamic interface with intuitive navigation and cosmic visual elements.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4 class="text-center">Regular Updates</h4>
+                        <p class="text-center">Experience fresh cosmic content regularly with new features and expanded entertainment options.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h4 class="text-center">Secure Environment</h4>
+                        <p class="text-center">Enjoy our experiences in a safe, responsibly designed platform focused on entertainment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section (Moved down as per requirements) -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Turbo Tiger</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="activity-icon" style="width: 350px; height: 250px; margin: 0 auto;">
+                        <i class="fas fa-globe-americas" style="font-size: 80px;"></i>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4 text-center">Cosmic Entertainment for Adults</h3>
+                    <p class="text-center">Turbo Tiger creates engaging digital experiences that emphasize strategy, skill development, and interstellar discovery. Our platform presents a cosmic approach to digital amusement without any monetary components.</p>
+                    <p class="text-center">We believe in the power of strategic engagement to delight the mind and provide satisfying experiences. Each activity is thoughtfully designed to offer entertainment and mental stimulation in a responsible format.</p>
+                    <div class="text-center">
+                        <a href="#activities" class="btn btn-primary mt-3">Explore Activities</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Activities Section -->
+    <section id="activities" class="activities-section">
+        <div class="container">
+            <h2 class="section-title">Cosmic Experiences</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="activity-card text-center">
+                        <div class="activity-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h4>Exploration Quests</h4>
+                        <p>Embark on interstellar journeys to uncover cosmic mysteries and solve strategic puzzles across the galaxy.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="activity-card text-center">
+                        <div class="activity-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Strategic Challenges</h4>
+                        <p>Exercise your mental abilities with our selection of thought-provoking cosmic exercises.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="activity-card text-center">
+                        <div class="activity-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h4>Skill Activities</h4>
+                        <p>Test your strategic abilities with entertaining challenges that reward precision and planning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section (Moved down as per requirements) -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            What is Turbo Tiger?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Turbo Tiger is an entertainment platform offering cosmic-themed digital experiences focused on amusement, strategy, and interactive challenges. Our experiences provide entertainment without any monetary elements.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Is Turbo Tiger free to use?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, all our digital experiences are free to enjoy. We focus on providing entertainment value without any cost to our users.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Are there any real-money rewards?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            No, Turbo Tiger does not offer any monetary transactions or real-world prizes. We provide entertainment experiences only for users 18 years and older.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            Do I need to create an account?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            You can enjoy our digital experiences without creating an account. However, creating an account allows you to save your progress and access additional features.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            Is my personal information secure?
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, we take privacy seriously. We only collect necessary information and never share it with third parties without your consent. Please see our Privacy Policy for more details.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h2 class="section-title">Ready for Adventure?</h2>
+            <p class="lead mb-4">Begin your cosmic journey today!</p>
+            <a href="play.html" class="btn btn-primary btn-lg">Launch Experience</a>
+        </div>
+    </section>
+    
+    <!-- Responsible Entertainment -->
+    <section class="responsible-entertainment">
+        <div class="container">
+            <h5>Responsible Entertainment</h5>
+            <div class="responsible-logos">
+                <div class="logo-item">
+                    <i class="fas fa-user-shield fa-2x" style="color: #00C2FF;"></i>
+                </div>
+                <div class="logo-item">
+                    <i class="fas fa-clock fa-2x" style="color: #00C2FF;"></i>
+                </div>
+                <div class="logo-item">
+                    <i class="fas fa-heart fa-2x" style="color: #00C2FF;"></i>
+                </div>
+            </div>
+            <p class="mt-4">We promote responsible entertainment and encourage our users to take breaks and enjoy our experiences in moderation.</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="navbar-brand">TurboTiger.site</h4>
+                    <p class="mt-3" style="color: #fff">A cosmic entertainment platform designed for strategic adventures and pure enjoyment.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h6>Navigation</h6>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="play.html">Entertainment</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h6>Legal</h6>
+                        <ul>
+                            <li><a href="terms.html">Terms of Service</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="responsible.html">Responsible Entertainment</a></li>
+                            <li><a href="disclaimer.html">Disclaimer</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h6>Contact & Support</h6>
+                        <p>Email: <a href="mailto:support@turbotiger.site">support@turbotiger.site</a></p>
+                        <div class="social-icons mt-3">
+                            <a href="#" class="me-2"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p>For adults 18+ only. TurboTiger.site provides entertainment experiences only — no real-money gambling or real-world prizes are offered.</p>
+                <p>© 2025 TurboTiger.site. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(10, 14, 23, 0.98)';
+                navbar.style.padding = '10px 0';
+            } else {
+                navbar.style.backgroundColor = 'rgba(10, 14, 23, 0.95)';
+                navbar.style.padding = '15px 0';
+            }
+        });
+        
+        // Add animation to elements when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Set initial state for animated elements
+            document.querySelectorAll('.activity-card, .feature-card').forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Create additional stars
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'cosmic-star';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animation = `twinkle ${3 + Math.random() * 4}s infinite ${Math.random() * 3}s`;
+                document.querySelector('.hero-section').appendChild(star);
+            }
+        });
+    </script>
+</body>
+</html>
